@@ -1,8 +1,8 @@
 ﻿namespace SistemaDeConsumoDeEnergia.Exceptions;
 
-public class NomeNaoPodeSerNuloOuVazio : Exception
+public class NomeNaoPodeSerNuloOuVazioException : Exception
 {
-    public NomeNaoPodeSerNuloOuVazio(string message) : base(message) { }
+    public NomeNaoPodeSerNuloOuVazioException(string message) : base(message) { }
 }
 
 public class WattsInvalidoException : Exception 

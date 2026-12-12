@@ -5,5 +5,5 @@ public enum Bandeira
     Verde,
     Amarela,
     VermelhaUm,
-    VermalhaDois
+    VermelhaDois
 }
