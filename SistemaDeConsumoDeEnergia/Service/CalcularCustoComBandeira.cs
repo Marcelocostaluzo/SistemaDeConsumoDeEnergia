@@ -13,7 +13,7 @@ public class CalcularCustoComBandeira
             Bandeira.Verde => 0.00m,     // verde
             Bandeira.Amarela => 0.01885m,  // amarela
             Bandeira.VermelhaUm => 0.04463m,  // vermelha 1
-            Bandeira.VermalhaDois => 0.07877m,  // vermelha 2
+            Bandeira.VermelhaDois => 0.07877m,  // vermelha 2
             _ => throw new ArgumentException("Bandeira inválida")
         };
 

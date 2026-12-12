@@ -17,7 +17,7 @@ public class MenuSelecaoDeBandeira
             case 1: return Bandeira.Verde;
             case 2: return Bandeira.Amarela;
             case 3: return Bandeira.VermelhaUm;
-            case 4: return Bandeira.VermalhaDois;
+            case 4: return Bandeira.VermelhaDois;
             default: throw new ArgumentException("Opção inválida.");
         }
     }
