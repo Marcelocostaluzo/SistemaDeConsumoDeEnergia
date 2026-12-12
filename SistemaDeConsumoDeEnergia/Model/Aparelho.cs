@@ -23,7 +23,7 @@ public class Aparelho
         set
         {
             if (string.IsNullOrWhiteSpace(value)) 
-                throw new NomeNaoPodeSerNuloOuVazio("Nome não pode ser vazio ou nulo.");
+                throw new NomeNaoPodeSerNuloOuVazioException("Nome não pode ser vazio ou nulo.");
             _nome = value;
         }
     }
@@ -31,7 +31,7 @@ public class Aparelho
     public Voltagem Voltagem { get; private set; }
     public decimal Watts { get; private set; }
     public decimal HorasPorDia { get; private set; }
-    public Bandeira Bandeira { get; set; }
+    public Bandeira Bandeira { get; private set; }
 
     public decimal KwhNoMes() => KwhNoMes(HorasPorDia);
 
