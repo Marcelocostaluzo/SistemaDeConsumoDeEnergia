@@ -10,59 +10,64 @@ public class MenuAparelho
 {
     public static void NovoAparelho() 
     {
-        try
+        while (true) 
         {
-            MensagemHelper.Executar("Novo aparelho\n", true, false);
-            string nome = StringHelper.Executar("Digite o nome do aparelho");
-            Voltagem voltagem = SelecaoDeVoltagem.Executar();
-            decimal watts = DecimalHelper.Executar("\nDigite a potência do aparelho");
+            try
+            {
+                MensagemHelper.Executar("Novo aparelho\n", true, false);
+                string nome = StringHelper.Executar("Digite o nome do aparelho");
+                Voltagem voltagem = SelecaoDeVoltagem.Executar();
+                decimal watts = DecimalHelper.Executar("\nDigite a potência do aparelho");
 
-            Aparelho aparelho = CriarNovoAparelho.Executar(nome, voltagem, watts);
-            DefinindoHoraPorDia(aparelho);
-
-        }
-        catch (ArgumentException ex)
-        {
-            MensagemHelper.Executar($"{ex.Message}", true, true);
-        }
-        catch (WattsInvalidoException ex)
-        {
-            MensagemHelper.Executar($"{ex.Message}", true, true);
-        }
-        catch (NomeNaoPodeSerNuloOuVazio ex) 
-        {
-            MensagemHelper.Executar($"{ex.Message}", true, true);
+                Aparelho aparelho = CriarNovoAparelho.Executar(nome, voltagem, watts);
+                DefinindoHoraPorDia(aparelho);
+                break;
+            }
+            catch (ArgumentException ex)
+            {
+                MensagemHelper.Executar($"{ex.Message}", true, true);
+            }
+            catch (WattsInvalidoException ex)
+            {
+                MensagemHelper.Executar($"{ex.Message}", true, true);
+            }
+            catch (NomeNaoPodeSerNuloOuVazio ex) 
+            {
+                MensagemHelper.Executar($"{ex.Message}", true, true);
+            }
         }
     }
     private static void DefinindoHoraPorDia(Aparelho aparelho) 
     {
-        try
+        while (true) 
         {
-            decimal horas = DecimalHelper.Executar("\nQuantas horas de uso por dia");
-            aparelho.RecebeHoraPorDia(horas);
-
-            DefinindoBandeira(aparelho);
-
-        }
-        catch (HoraInvalidaException ex) 
-        {
-            MensagemHelper.Executar($"{ex.Message}", true, true);
+            try
+            {
+                aparelho.RecebeHoraPorDia(DecimalHelper.Executar("\nQuantas horas de uso por dia"));
+                DefinindoBandeira(aparelho);
+                break;
+            }
+            catch (HoraInvalidaException ex) 
+            {
+                MensagemHelper.Executar($"{ex.Message}", true, true);
+            }
         }
     }
 
     private static void DefinindoBandeira(Aparelho aparelho) 
     {
-        try
+        while (true) 
         {
-            Bandeira bandeira = MenuSelecaoDeBandeira.Executar();
-            aparelho.RecebeBandeira(bandeira);
-
-            MenuExibirAparelho.Executar(aparelho);
-
-        }
-        catch (ArgumentException ex) 
-        {
-            MensagemHelper.Executar($"{ex.Message}", true, true);
+            try
+            {
+                aparelho.RecebeBandeira(MenuSelecaoDeBandeira.Executar());
+                MenuExibirAparelho.Executar(aparelho);
+                break;
+            }
+            catch (ArgumentException ex) 
+            {
+                MensagemHelper.Executar($"{ex.Message}", true, true);
+            }   
         }
     }
 }
