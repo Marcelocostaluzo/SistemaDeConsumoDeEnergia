@@ -14,7 +14,7 @@ public class MenuExibirAparelho
             Bandeira.Amarela => "amarela",
             Bandeira.VermelhaUm => "vermelha 1",
             Bandeira.VermelhaDois => "vermelha 2",
-            _ => throw new NotImplementedException()
+            _ => throw new ArgumentOutOfRangeException(nameof(bandeira))
         };
 
         return nome;
