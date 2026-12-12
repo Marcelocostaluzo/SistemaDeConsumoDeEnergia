@@ -10,52 +10,33 @@ public class MenuAparelho
 {
     public static void NovoAparelho() 
     {
+        MensagemHelper.Executar("Novo aparelho\n", true, false);
+        string nome = StringHelper.Executar("Digite o nome do aparelho");
+        Voltagem voltagem;
+        Aparelho aparelho;
+        decimal watts;
+
         while (true) 
         {
             try
             {
-                MensagemHelper.Executar("Novo aparelho\n", true, false);
-                string nome = StringHelper.Executar("Digite o nome do aparelho");
-                Voltagem voltagem;
-                Aparelho aparelho;
-                decimal watts;
-
-                while (true) 
-                {
-                    try
-                    {
-                        voltagem = SelecaoDeVoltagem.Executar();
-                        break;
-                    }
-                    catch (ArgumentException ex) 
-                    {
-                        MensagemHelper.Executar($"{ex.Message}", true, true);
-                    }
-                }
-
-                while (true) 
-                {
-                    try
-                    {
-                        watts = DecimalHelper.Executar("\nDigite a potência do aparelho");
-                        aparelho = CriarNovoAparelho.Executar(nome, voltagem, watts);
-                        break;
-
-                    }
-                    catch (RegrasDeAparelhoException ex) 
-                    {
-                        MensagemHelper.Executar($"{ex.Message}", true, true);
-                    }
-                }
-
-                DefinindoHoraPorDia(aparelho);
+                voltagem = SelecaoDeVoltagem.Executar();
+                watts = DecimalHelper.Executar("\nDigite a potência do aparelho");
+                aparelho = CriarNovoAparelho.Executar(nome, voltagem, watts);
                 break;
+
             }
-            catch (RegrasDeAparelhoException ex)
+            catch (RegrasDeAparelhoException ex) 
+            {
+                MensagemHelper.Executar($"{ex.Message}", true, true);
+            }
+            catch (ArgumentException ex) 
             {
                 MensagemHelper.Executar($"{ex.Message}", true, true);
             }
         }
+
+        DefinindoHoraPorDia(aparelho);
     }
     private static void DefinindoHoraPorDia(Aparelho aparelho) 
     {
