@@ -31,7 +31,7 @@ public class MenuAparelho
             {
                 MensagemHelper.Executar($"{ex.Message}", true, true);
             }
-            catch (NomeNaoPodeSerNuloOuVazio ex) 
+            catch (NomeNaoPodeSerNuloOuVazioException ex) 
             {
                 MensagemHelper.Executar($"{ex.Message}", true, true);
             }
