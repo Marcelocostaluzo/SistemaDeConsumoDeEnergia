@@ -9,8 +9,8 @@ public class Aparelho
     private string _nome = string.Empty;
     public Aparelho(string nome, Voltagem voltagem, decimal watts)
     {
-        if (voltagem is Voltagem.V127 && watts > 1270) throw new WattsInvalidoException("Potência está acima da permitida.");
-        if (voltagem is Voltagem.V220 && watts > 2200) throw new WattsInvalidoException("Potência está acima da permitida.");
+        if (voltagem is Voltagem.V127 && watts > 1270) throw new WattsInvalidoException("Potência está acima da permitida. \nPotência maxima: 1270");
+        if (voltagem is Voltagem.V220 && watts > 2200) throw new WattsInvalidoException("Potência está acima da permitida. \nPotência maxima: 2200");
 
         Nome = nome;
         Voltagem = voltagem;
