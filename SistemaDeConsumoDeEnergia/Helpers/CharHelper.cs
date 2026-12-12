@@ -7,9 +7,8 @@ public class CharHelper
         while (true) 
         {
             Console.Write("\nContinuar[S/N]: ");
-            char cont = char.Parse(Console.ReadLine()!.ToUpper());
-            if (cont == 'N') return 'N';
-            if (cont == 'S') return 'S';
+            string resposta = Console.ReadLine()?.Trim().ToUpper() ?? "";
+            if (resposta == "S" || resposta == "N") return resposta[0];
             Console.WriteLine("[ERRO] Escolha entre S ou N. \nTente novamente.");
         }
     }
