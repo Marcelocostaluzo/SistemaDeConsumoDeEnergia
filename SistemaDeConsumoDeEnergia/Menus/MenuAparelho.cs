@@ -1,0 +1,68 @@
+﻿using SistemaDeConsumoDeEnergia.Enums;
+using SistemaDeConsumoDeEnergia.Exceptions;
+using SistemaDeConsumoDeEnergia.Helpers;
+using SistemaDeConsumoDeEnergia.Model;
+using SistemaDeConsumoDeEnergia.Service;
+
+namespace SistemaDeConsumoDeEnergia.Menus;
+
+public class MenuAparelho
+{
+    public static void NovoAparelho() 
+    {
+        try
+        {
+            MensagemHelper.Executar("Novo aparelho\n", true, false);
+            string nome = StringHelper.Executar("Digite o nome do aparelho");
+            Voltagem voltagem = SelecaoDeVoltagem.Executar();
+            decimal watts = DecimalHelper.Executar("\nDigite a potência do aparelho");
+
+            Aparelho aparelho = CriarNovoAparelho.Executar(nome, voltagem, watts);
+            DefinindoHoraPorDia(aparelho);
+
+        }
+        catch (ArgumentException ex)
+        {
+            MensagemHelper.Executar($"{ex.Message}", true, true);
+        }
+        catch (WattsInvalidoException ex)
+        {
+            MensagemHelper.Executar($"{ex.Message}", true, true);
+        }
+        catch (NomeNaoPodeSerNuloOuVazio ex) 
+        {
+            MensagemHelper.Executar($"{ex.Message}", true, true);
+        }
+    }
+    private static void DefinindoHoraPorDia(Aparelho aparelho) 
+    {
+        try
+        {
+            decimal horas = DecimalHelper.Executar("\nQuantas horas de uso por dia");
+            aparelho.RecebeHoraPorDia(horas);
+
+            DefinindoBandeira(aparelho);
+
+        }
+        catch (HoraInvalidaException ex) 
+        {
+            MensagemHelper.Executar($"{ex.Message}", true, true);
+        }
+    }
+
+    private static void DefinindoBandeira(Aparelho aparelho) 
+    {
+        try
+        {
+            Bandeira bandeira = MenuSelecaoDeBandeira.Executar();
+            aparelho.RecebeBandeira(bandeira);
+
+            MenuExibirAparelho.Executar(aparelho);
+
+        }
+        catch (ArgumentException ex) 
+        {
+            MensagemHelper.Executar($"{ex.Message}", true, true);
+        }
+    }
+}
