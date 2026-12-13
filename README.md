@@ -2,27 +2,30 @@
 
 Aplicativo de console em C# que estima quanto custa, por mês, manter um aparelho elétrico ligado. Os valores de tarifa e impostos são os da Equatorial Maranhão (São Luís - MA).
 
-> **Versão 0.2:** o cálculo da versão 0.1 foi mantido. O código agora está organizado em pastas, com validação de entrada, escolha de voltagem e de bandeira tarifária.
+> **Versão 0.3.0:** agora o programa tem um menu principal, uma lista de aparelhos cadastrados (com busca e listagem) e uma estimativa de custo que usa um *record* de análise. O cálculo das versões anteriores foi mantido.
 
 ## Como funciona
 
-O programa pede, nesta ordem:
+O menu principal tem estas opções:
 
-1. Nome do aparelho
-2. Voltagem (127 V ou 220 V)
-3. Potência em watts (W)
-4. Horas de uso por dia
-5. Bandeira tarifária (menu)
+| Opção | O que faz |
+|---|---|
+| Novo aparelho | Cadastra um aparelho com nome, voltagem (127 V ou 220 V) e potência em watts (W) |
+| Estimar custo | Escolhe um aparelho pelo nome, pede as horas de uso por dia e a bandeira tarifária, e mostra a análise de consumo |
+| Buscar aparelho | Busca por nome exato ou por um trecho do nome (sem diferenciar maiúsculas de minúsculas) |
+| Listar aparelhos | Mostra todos os aparelhos cadastrados |
+| Remover aparelho | Ainda não implementado |
+| Sair | Encerra o programa |
 
-Com isso ele:
+Os aparelhos ficam **só na memória**: ao fechar o programa, a lista é perdida.
+
+### O cálculo da estimativa
 
 1. Transforma a potência em consumo mensal (kWh/mês)
 2. Calcula o custo da energia e soma o adicional da bandeira tarifária
 3. Aplica os tributos (ICMS e PIS/COFINS) e mostra o custo estimado no mês
 
-No final, pergunta se você quer calcular outro aparelho (S/N).
-
-### Fórmulas
+#### Fórmulas
 
 ```
 kWh/mês            = potência (W) × horas por dia × 30 / 1000
@@ -39,8 +42,8 @@ Os tributos já estão "por dentro" do preço e incidem também sobre a bandeira
 - Horas de uso por dia: maiores que zero e até 24
 - O nome não pode ser vazio
 - Campos numéricos aceitam só números maiores que zero, com vírgula como separador decimal
-- Se um dado for inválido, o programa pede de novo apenas aquele dado (a voltagem e a potência são pedidas juntas, porque o limite de potência depende da voltagem)
-- A pergunta "Continuar [S/N]" só aceita S ou N
+- Se um dado for inválido, o programa pede de novo o dado (a voltagem e a potência são pedidas juntas, porque o limite de potência depende da voltagem)
+- A voltagem e a bandeira são escolhidas por menu, e opções fora da lista são recusadas
 
 ### Dados usados
 
@@ -68,13 +71,20 @@ A tarifa é reajustada todo ano, em agosto, e a bandeira muda todo mês. Confira
 ```
 SistemaDeConsumoDeEnergia/
 ├── Enums/        Bandeira, Voltagem, Unidade
-├── Exceptions/   Erros de regra do aparelho (nome, potência, horas)
+├── Exceptions/   Erros de regra do aparelho e do registro
 ├── Helpers/      Leitura e validação de entradas, formatação e mensagens
-├── Menus/        Telas: novo aparelho, voltagem, bandeira e exibição do resultado
-├── Model/        Aparelho
-├── Service/      Cálculo do custo (bandeira e tributos) e criação do aparelho
+├── Menus/        Telas: menu principal, novo aparelho, estimar custo, busca, lista e exibição
+├── Model/        Aparelho, AnaliseConsumo (record) e RegistroAparelho (lista)
+├── Service/      Cálculo do custo (bandeira e tributos), análise de consumo e criação do aparelho
 └── Program.cs    Ponto de entrada
 ```
+
+### Como as peças se relacionam
+
+- **`Aparelho`** é o equipamento em si: nome, voltagem e potência.
+- **`AnaliseConsumo`** é um *record* imutável com o resultado de uma estimativa (aparelho, horas, bandeira, kWh, custo e data). Funciona como uma "foto" do cálculo naquele momento.
+- **`AnalisarConsumo`** (service) recebe o aparelho, as horas e a bandeira, faz o cálculo e devolve a análise. Os menus só pedem os dados e exibem o resultado.
+- **`RegistroAparelho`** guarda a lista de aparelhos e oferece busca e remoção. Ele é criado no `Main` e passado como parâmetro para os menus.
 
 ## Como executar
 
@@ -84,38 +94,52 @@ Na pasta raiz do repositório. O projeto usa `net11.0`, então é preciso um SDK
 dotnet run --project SistemaDeConsumoDeEnergia
 ```
 
-## Situação da versão 0.2
+## Situação da versão 0.3.0
 
 ### Implementado
 
+- [x] Menu principal com cadastro, estimativa, busca e listagem
 - [x] Entrada validada de nome, voltagem, potência (W) e horas de uso
 - [x] Escolha da voltagem e da bandeira tarifária por menu
 - [x] Conversão de potência para kWh/mês
-- [x] Custo com tarifa e adicional de bandeira
-- [x] Custo com ICMS e PIS/COFINS
-- [x] Tabela de resultado com voltagem, potência, horas, kWh, bandeira e custo
-- [x] Exceções próprias para as regras do aparelho, com uma classe base
+- [x] Custo com tarifa, adicional de bandeira, ICMS e PIS/COFINS
+- [x] Lista de aparelhos em memória, com busca por nome e por trecho
+- [x] Record `AnaliseConsumo` e service que o cria
+- [x] Exceções próprias para as regras do aparelho e do registro
 - [x] Código separado em pastas, com um commit por etapa
 
-### Limitações conhecidas
+### Problemas conhecidos (a corrigir)
 
+- A busca por trecho não mostra "não encontrado" quando nenhum aparelho combina
+- As horas de uso só são validadas depois de escolher a bandeira
+- É possível cadastrar dois aparelhos com o mesmo nome, e a busca e a estimativa usam sempre o primeiro
+
+### Limitações
+
+- Os dados somem ao fechar o programa
+- A análise de consumo é exibida, mas não é guardada: não há histórico
+- A opção "Remover aparelho" ainda não existe no menu
 - Os limites de potência por voltagem podem recusar aparelhos de consumo maior (chuveiro elétrico, por exemplo)
 - A voltagem é usada só na validação, não entra no cálculo
 - Mês fixo de 30 dias
 - A potência da etiqueta é a **máxima**, então o resultado tende a ser um teto do consumo real (aparelhos com compressor, como geladeira e ar-condicionado, usam menos que isso na média)
 - Não inclui a COSIP (iluminação pública) nem outros itens da fatura
 - Tarifa, alíquotas e bandeiras estão como constantes no código, sem data de vigência
-- Um aparelho por vez: não há lista nem histórico
 
 ### Próximos passos
 
-- [ ] Mover o cálculo do custo, que hoje está no menu de exibição, para o service
-- [ ] Deixar os `catch` das exceções mais específicos
+- [ ] Corrigir os problemas conhecidos acima
+- [ ] Implementar a remoção de aparelhos
+- [ ] Guardar as análises em uma segunda lista, para ter um histórico
 - [ ] Conversores de potência para aparelhos sem dado em watts (kWh/mês, kWh/ano, volts e amperes)
-- [ ] Lista de equipamentos com horas e bandeira editáveis, e total da casa
 - [ ] Relatório de cenários (horas de uso × bandeira) para o mesmo aparelho
+- [ ] Salvar e carregar os dados em arquivo JSON
 - [ ] Testes automatizados com os exemplos acima
 
 ## Aviso
 
 Os valores são **estimativas**. O consumo real depende de como o aparelho é usado, e a fatura inclui itens que este sistema ainda não calcula.
+
+## Licença
+
+Distribuído sob a licença MIT. Veja o arquivo `LICENSE.txt`.
