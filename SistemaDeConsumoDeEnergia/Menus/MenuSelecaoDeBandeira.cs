@@ -8,8 +8,7 @@ public class MenuSelecaoDeBandeira
     public static Bandeira Executar()
     {
         string[] opcoes = ["bandeira verde", "bandeira amarela", "bandeira vermelha 1", "bandeira vermelha 2"];
-
-        Console.Clear();
+        Console.WriteLine();
         CriaMenuHelper.Executar(opcoes);
         int escolha = InteiroHelper.Executar("\nEscolha uma das opções");
         switch (escolha)
