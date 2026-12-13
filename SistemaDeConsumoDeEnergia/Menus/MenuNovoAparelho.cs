@@ -8,7 +8,7 @@ namespace SistemaDeConsumoDeEnergia.Menus;
 
 public class MenuNovoAparelho
 {
-    public static void Executar(RegistroConsumo aparelhos) 
+    public static void Executar(RegistroAparelho aparelhos) 
     {
         MensagemHelper.Executar("Novo aparelho\n", true, false);
         string nome = StringHelper.Executar("Digite o nome do aparelho");

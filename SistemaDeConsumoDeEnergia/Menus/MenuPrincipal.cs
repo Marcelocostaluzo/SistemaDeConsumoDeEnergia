@@ -5,7 +5,7 @@ namespace SistemaDeConsumoDeEnergia.Menus;
 
 public class MenuPrincipal
 {
-    public static void Executar(RegistroConsumo aparelhos) 
+    public static void Executar(RegistroAparelho aparelhos) 
     {
         string[] opcoes = ["Novo aparelho", "Estimar custo" , "Buscar aparelho", "Listar aparelho", "Remover aparelho", "Sair"];
 
