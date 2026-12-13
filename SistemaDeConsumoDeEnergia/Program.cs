@@ -1,20 +1,14 @@
-﻿using SistemaDeConsumoDeEnergia.Helpers;
-using SistemaDeConsumoDeEnergia.Menus;
+﻿using SistemaDeConsumoDeEnergia.Menus;
+using SistemaDeConsumoDeEnergia.Model;
 
 namespace SistemaDeConsumoDeEnergia;
 
 public class Program 
 {
-    // -------------------------------------------------------------------------------------------------
     public static void Main() 
     {
-        while (true) 
-        {
-            MenuAparelho.NovoAparelho();
+        RegistroAparelho aparelhos = new();
 
-            char escolha = CharHelper.Executar();
-            if (escolha == 'S') continue;
-            else if (escolha == 'N') break;
-        }
+        MenuPrincipal.Executar(aparelhos);
     }
 }
