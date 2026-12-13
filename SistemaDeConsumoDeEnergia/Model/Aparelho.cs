@@ -30,23 +30,11 @@ public class Aparelho
 
     public Voltagem Voltagem { get; private set; }
     public decimal Watts { get; private set; }
-    public decimal HorasPorDia { get; private set; }
-    public Bandeira Bandeira { get; private set; }
-
-    public decimal KwhNoMes() => KwhNoMes(HorasPorDia);
 
     public decimal KwhNoMes(decimal horasPorDia)
     {
         ValidarHoras(horasPorDia);
         return Watts * horasPorDia * DiasNoMes / 1000;
-    }
-
-    public void RecebeBandeira(Bandeira bandeira) => Bandeira = bandeira;
-
-    public void RecebeHoraPorDia(decimal horas) 
-    {
-        ValidarHoras(horas);
-        HorasPorDia = horas;
     }
 
     private static void ValidarHoras(decimal horas) 
