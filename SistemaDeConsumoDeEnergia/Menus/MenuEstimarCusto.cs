@@ -34,12 +34,13 @@ public class MenuEstimarCusto
             try
             {
                 decimal horaPorDia = DecimalHelper.Executar("\nQuantas horas de uso por dia");
+                aparelho.ValidarHoras(horaPorDia);
                 DefinindoBandeira(aparelho, horaPorDia);
                 break;
             }
             catch (HoraInvalidaException ex)
             {
-                MensagemHelper.Executar($"{ex.Message}", true, true);
+                MensagemHelper.Executar($"{ex.Message}", false, true);
             }
         }
     }

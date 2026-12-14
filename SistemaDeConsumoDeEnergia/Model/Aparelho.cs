@@ -30,15 +30,14 @@ public class Aparelho
 
     public Voltagem Voltagem { get; private set; }
     public decimal Watts { get; private set; }
+    
+    public void ValidarHoras(decimal horas) 
+    {
+        if (horas < 0 || horas > 24) throw new HoraInvalidaException("As horas por dia devem estar entre 0 e 24.");
+    }
 
     public decimal KwhNoMes(decimal horasPorDia)
     {
-        ValidarHoras(horasPorDia);
         return Watts * horasPorDia * DiasNoMes / 1000;
-    }
-
-    private static void ValidarHoras(decimal horas) 
-    {
-        if (horas < 0 || horas > 24) throw new HoraInvalidaException("As horas por dia devem estar entre 0 e 24.");
     }
 }
