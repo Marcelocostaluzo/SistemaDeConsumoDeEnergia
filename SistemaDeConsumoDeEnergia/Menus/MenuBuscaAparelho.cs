@@ -10,7 +10,7 @@ public class MenuBuscaAparelho
         MensagemHelper.Executar("Busca por trecho: \n", true, false);
         string nome = StringHelper.Executar("Digite um trecho do aparelho");
         var aparelhoPorTrecho = aparelhos.BuscarPorTrecho(nome);
-        if (aparelhoPorTrecho != null)
+        if (aparelhoPorTrecho.Count != 0)
         {
             int count = 0;
             foreach (var aparelho in aparelhoPorTrecho)

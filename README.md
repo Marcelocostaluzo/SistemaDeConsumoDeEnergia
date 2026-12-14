@@ -110,9 +110,12 @@ dotnet run --project SistemaDeConsumoDeEnergia
 
 ### Problemas conhecidos (a corrigir)
 
-- A busca por trecho não mostra "não encontrado" quando nenhum aparelho combina
 - As horas de uso só são validadas depois de escolher a bandeira
 - É possível cadastrar dois aparelhos com o mesmo nome, e a busca e a estimativa usam sempre o primeiro
+
+### Problemas conhecidos (corrigidos)
+
+- A busca por trecho mostra "não encontrado" quando nenhum aparelho combina
 
 ### Limitações
 
