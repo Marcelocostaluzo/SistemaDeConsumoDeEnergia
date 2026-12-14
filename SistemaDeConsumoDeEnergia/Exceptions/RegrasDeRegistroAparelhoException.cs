@@ -9,3 +9,8 @@ public class NomeDaListaNaoPodeSerVazioException : RegrasDeRegistroAparelhoExcep
 {
     public NomeDaListaNaoPodeSerVazioException(string message) : base(message) { }
 }
+
+public class AparelhoJaAdicionadoException : RegrasDeRegistroAparelhoException 
+{
+    public AparelhoJaAdicionadoException(string message) : base(message) { }
+}
