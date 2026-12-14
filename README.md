@@ -110,7 +110,6 @@ dotnet run --project SistemaDeConsumoDeEnergia
 
 ### Problemas conhecidos (a corrigir)
 
-- A busca e a estimativa usam sempre o primeiro
 
 ### Problemas conhecidos (corrigidos)
 
