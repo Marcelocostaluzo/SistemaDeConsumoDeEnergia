@@ -30,6 +30,8 @@ public class RegistroAparelho
     public void Adicionar(Aparelho aparelho) 
     {
         ArgumentNullException.ThrowIfNull(aparelho);
+        if (_aparelhos.Any(a => a.Nome.Equals(aparelho.Nome.Trim(), StringComparison.OrdinalIgnoreCase)))
+            throw new AparelhoJaAdicionadoException("Já existe um aparelho com esse nome");
         _aparelhos.Add(aparelho);
     }
 

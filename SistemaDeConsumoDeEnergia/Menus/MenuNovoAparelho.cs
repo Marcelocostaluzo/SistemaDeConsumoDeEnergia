@@ -10,28 +10,29 @@ public class MenuNovoAparelho
 {
     public static void Executar(RegistroAparelho aparelhos) 
     {
-        MensagemHelper.Executar("Novo aparelho\n", true, false);
-        string nome = StringHelper.Executar("Digite o nome do aparelho");
-        Voltagem voltagem;
-        Aparelho aparelho;
-        decimal watts;
-
         while (true) 
         {
             try
             {
-                voltagem = SelecaoDeVoltagem.Executar();
-                watts = DecimalHelper.Executar("\nDigite a potência do aparelho");
-                aparelho = CriarNovoAparelho.Executar(nome, voltagem, watts);
+                MensagemHelper.Executar("Novo aparelho\n", true, false);
+                string nome = StringHelper.Executar("Digite o nome do aparelho");
+                Voltagem voltagem = SelecaoDeVoltagem.Executar();
+                decimal watts = DecimalHelper.Executar("\nDigite a potência do aparelho");
+                var aparelho = CriarNovoAparelho.Executar(nome, voltagem, watts);
                 aparelhos.Adicionar(aparelho);
+                MensagemHelper.Executar("Aparelho criado com sucesso", true, true);
                 break;
 
             }
-            catch (RegrasDeAparelhoException ex) 
+            catch (RegrasDeAparelhoException ex)
             {
                 MensagemHelper.Executar($"{ex.Message}", true, true);
             }
-            catch (ArgumentException ex) 
+            catch (RegrasDeRegistroAparelhoException ex) 
+            {
+                MensagemHelper.Executar($"{ex.Message}", true, true);
+            }
+            catch (ArgumentException ex)
             {
                 MensagemHelper.Executar($"{ex.Message}", true, true);
             }
