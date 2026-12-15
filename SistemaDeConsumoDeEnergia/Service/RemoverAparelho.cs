@@ -4,20 +4,11 @@ namespace SistemaDeConsumoDeEnergia.Service;
 
 public class RemoverAparelho
 {
-    public static bool Executar(RegistroAparelho aparelhos, string? nome, int indice) 
+    public static bool PorNome(RegistroAparelho aparelhos, string nome) => aparelhos.Remover(nome);
+
+    public static bool PorPosicao(RegistroAparelho aparelhos, int posicao) 
     {
-        if (nome != null)
-        {
-            return aparelhos.Remover(nome);
-        }
-        else if (indice != -1)
-        {
-            var aparelho = aparelhos.Aparelhos[indice - 1];
-            return aparelhos.Remover(aparelho);
-        }
-        else 
-        {
-            throw new ArgumentException("[ERRO]");
-        }
+        if (posicao < 1 || posicao > aparelhos.Quantidade) return false;
+        return aparelhos.Remover(aparelhos.Aparelhos[posicao - 1]);
     }
 }

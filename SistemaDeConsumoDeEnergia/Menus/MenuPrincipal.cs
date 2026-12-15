@@ -13,7 +13,7 @@ public class MenuPrincipal
         {
             MensagemHelper.Executar("Menu Principal\n", true, false);
             CriaMenuHelper.Executar(opcoes);
-            int escolha = InteiroHelper.Executar("\nEscolha um das opções");
+            int escolha = InteiroHelper.Executar("\nEscolha uma das opções");
             switch (escolha) 
             {
                 case 1: MenuNovoAparelho.Executar(aparelhos); break;

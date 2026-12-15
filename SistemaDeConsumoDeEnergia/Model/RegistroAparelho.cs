@@ -1,4 +1,5 @@
 ﻿using SistemaDeConsumoDeEnergia.Exceptions;
+using SistemaDeConsumoDeEnergia.Menus;
 
 namespace SistemaDeConsumoDeEnergia.Model;
 
@@ -47,11 +48,28 @@ public class RegistroAparelho
             .ToList();
     }
 
-    public bool Remover(Aparelho aparelho) => _aparelhos.Remove(aparelho);
+    public bool Remover(Aparelho aparelho) 
+    {
+        if (MenuConfirmacao.Executar(aparelho.Nome))
+        {
+            return _aparelhos.Remove(aparelho);
+        }
+        else 
+        {
+            return false;
+        }
+    } 
 
     public bool Remover(string nome)
     {
         var aparelho = Buscar(nome);
-        return aparelho is not null && _aparelhos.Remove(aparelho);
+        if (aparelho != null && MenuConfirmacao.Executar(aparelho.Nome))
+        {
+            return _aparelhos.Remove(aparelho);
+        }
+        else
+        {
+            return false;
+        }
     }
 }

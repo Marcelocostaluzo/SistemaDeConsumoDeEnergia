@@ -44,7 +44,7 @@ public class MenuBuscaAparelho
 
     public static void Executar(RegistroAparelho aparelhos) 
     {
-        string[] opcoes = ["Buscar por nome do aparelho", "Buscar por tercho"];
+        string[] opcoes = ["Buscar por nome do aparelho", "Buscar por trecho"];
 
         while (true) 
         {

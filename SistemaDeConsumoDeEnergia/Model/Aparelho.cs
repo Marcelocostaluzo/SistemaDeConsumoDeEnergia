@@ -38,6 +38,7 @@ public class Aparelho
 
     public decimal KwhNoMes(decimal horasPorDia)
     {
+        ValidarHoras(horasPorDia);
         return Watts * horasPorDia * DiasNoMes / 1000;
     }
 }

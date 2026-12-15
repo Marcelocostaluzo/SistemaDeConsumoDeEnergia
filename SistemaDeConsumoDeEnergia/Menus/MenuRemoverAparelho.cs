@@ -16,8 +16,8 @@ public class MenuRemoverAparelho
         {
             MensagemHelper.Executar("Remover aparelho com nome: \n", true, false);
             string nomeAparelho = StringHelper.Executar("Digite o nome do aparelho");
-            bool status = RemoverAparelho.Executar(aparelhos, nomeAparelho, -1);
-            if (status == true)
+            bool status = RemoverAparelho.PorNome(aparelhos, nomeAparelho);
+            if (status)
             {
                 MensagemHelper.Executar("\nAparelho removido com sucesso.", false, true);
             }
@@ -35,6 +35,13 @@ public class MenuRemoverAparelho
     public static void Executar(RegistroAparelho aparelhos)
     {
         string[] opcoes = ["Remover com nome", "Remover pela lista"];
+
+        if (aparelhos.Quantidade == 0) 
+        {
+            MensagemHelper.Executar("A lista de aparelhos está vazia!", true, true); 
+            return;
+        }
+
         while (true) 
         {
             MensagemHelper.Executar("Opções para remover: \n", true, false);
