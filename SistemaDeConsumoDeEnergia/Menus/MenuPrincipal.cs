@@ -20,7 +20,7 @@ public class MenuPrincipal
                 case 2: MenuEstimarCusto.Executar(aparelhos); break;
                 case 3: MenuBuscaAparelho.Executar(aparelhos); break;
                 case 4: MenuListarAparelhos.Executar(aparelhos); break;
-                case 5: MensagemHelper.Executar("Remover aparelho", true, true); break;
+                case 5: MenuRemoverAparelho.Executar(aparelhos); break;
                 case 6: MensagemHelper.Executar("Saindo", true, true); return;
                 default: MensagemHelper.Executar("Opção inválida", true, true); break;
             }

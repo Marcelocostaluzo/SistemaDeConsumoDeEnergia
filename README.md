@@ -2,7 +2,7 @@
 
 Aplicativo de console em C# que estima quanto custa, por mês, manter um aparelho elétrico ligado. Os valores de tarifa e impostos são os da Equatorial Maranhão (São Luís - MA).
 
-> **Versão 0.3.0:** agora o programa tem um menu principal, uma lista de aparelhos cadastrados (com busca e listagem) e uma estimativa de custo que usa um *record* de análise. O cálculo das versões anteriores foi mantido.
+> **Versão 0.4.3:** agora o programa tem um menu principal, uma lista de aparelhos cadastrados (com busca e listagem) e uma estimativa de custo que usa um *record* de análise. O cálculo das versões anteriores foi mantido.
 
 ## Como funciona
 
@@ -94,7 +94,7 @@ Na pasta raiz do repositório. O projeto usa `net11.0`, então é preciso um SDK
 dotnet run --project SistemaDeConsumoDeEnergia
 ```
 
-## Situação da versão 0.3.0
+## Situação da versão 0.4.3
 
 ### Implementado
 
@@ -107,9 +107,7 @@ dotnet run --project SistemaDeConsumoDeEnergia
 - [x] Record `AnaliseConsumo` e service que o cria
 - [x] Exceções próprias para as regras do aparelho e do registro
 - [x] Código separado em pastas, com um commit por etapa
-
-### Problemas conhecidos (a corrigir)
-
+- [x] remoção de aparelhos por nome
 
 ### Problemas conhecidos (corrigidos)
 
@@ -132,7 +130,7 @@ dotnet run --project SistemaDeConsumoDeEnergia
 ### Próximos passos
 
 - [ ] Corrigir os problemas conhecidos acima
-- [ ] Implementar a remoção de aparelhos
+- [ ] Implementar a remoção de aparelhos pelo indice
 - [ ] Guardar as análises em uma segunda lista, para ter um histórico
 - [ ] Conversores de potência para aparelhos sem dado em watts (kWh/mês, kWh/ano, volts e amperes)
 - [ ] Relatório de cenários (horas de uso × bandeira) para o mesmo aparelho
