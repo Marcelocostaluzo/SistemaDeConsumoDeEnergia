@@ -6,8 +6,8 @@ public class MenuConfirmacao
 {
     public static bool Executar(string nome) 
     {
-        char confim = CharHelper.Executar($"Remover {nome} ");
-        if (confim == 'S') return true;
+        char confirma = CharHelper.Executar($"Remover {nome}? ");
+        if (confirma == 'S') return true;
         else return false;
     }
 }
