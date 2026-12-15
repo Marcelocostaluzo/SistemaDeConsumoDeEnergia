@@ -1,35 +1,36 @@
 ﻿using SistemaDeConsumoDeEnergia.Helpers;
 using SistemaDeConsumoDeEnergia.Model;
-using SistemaDeConsumoDeEnergia.Service;
 
 namespace SistemaDeConsumoDeEnergia.Menus;
 
 public class MenuRemoverAparelho
 {
+    private static void ConfirmarERemover(RegistroAparelho aparelhos, Aparelho? aparelho)
+    {
+        if (aparelho is null)
+        {
+            MensagemHelper.Executar("\nAparelho não encontrado.", false, true);
+            return;
+        }
+        if (!MenuConfirmacao.Executar(aparelho.Nome))
+        {
+            MensagemHelper.Executar("\nRemoção cancelada.", false, true);
+            return;
+        }
+        aparelhos.Remover(aparelho);
+        MensagemHelper.Executar("\nAparelho removido com sucesso.", false, true);
+    }
+
     private static void RemoverComIndice(RegistroAparelho aparelhos) 
     {
         MensagemHelper.Executar("A fazer...", true, true);
     }
+
     private static void RemoverComNome(RegistroAparelho aparelhos) 
     {
-        try
-        {
-            MensagemHelper.Executar("Remover aparelho com nome: \n", true, false);
-            string nomeAparelho = StringHelper.Executar("Digite o nome do aparelho");
-            bool status = RemoverAparelho.PorNome(aparelhos, nomeAparelho);
-            if (status)
-            {
-                MensagemHelper.Executar("\nAparelho removido com sucesso.", false, true);
-            }
-            else
-            {
-                MensagemHelper.Executar("\nAparelho não pode ser removido. \nO nome digitado não corresponde a um aparelho da lista!", false, true);
-            }
-        }
-        catch (ArgumentException ex)
-        {
-            MensagemHelper.Executar($"{ex.Message}", true, true);
-        }
+        MensagemHelper.Executar("Remover aparelho com nome: \n", true, false);
+        string nome = StringHelper.Executar("Digite o nome do aparelho");
+        ConfirmarERemover(aparelhos, aparelhos.Buscar(nome));
     }
 
     public static void Executar(RegistroAparelho aparelhos)

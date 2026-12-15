@@ -48,28 +48,11 @@ public class RegistroAparelho
             .ToList();
     }
 
-    public bool Remover(Aparelho aparelho) 
-    {
-        if (MenuConfirmacao.Executar(aparelho.Nome))
-        {
-            return _aparelhos.Remove(aparelho);
-        }
-        else 
-        {
-            return false;
-        }
-    } 
+    public bool Remover(Aparelho aparelho) => _aparelhos.Remove(aparelho);
 
     public bool Remover(string nome)
     {
         var aparelho = Buscar(nome);
-        if (aparelho != null && MenuConfirmacao.Executar(aparelho.Nome))
-        {
-            return _aparelhos.Remove(aparelho);
-        }
-        else
-        {
-            return false;
-        }
+        return aparelho is not null && _aparelhos.Remove(aparelho);
     }
 }
